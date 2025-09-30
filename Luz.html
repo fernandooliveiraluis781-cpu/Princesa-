@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para a Minha Rapunzel - Enrolados</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      background-color: #4a235a;
+      color: #f7e6a7;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    /* Lanternas flutuando */
+    .lanterna {
+      position: fixed;
+      bottom: -60px;
+      width: 30px;
+      height: 50px;
+      background: radial-gradient(circle at top, #fff7b0 20%, #f9d71c 60%, #d4a017 100%);
+      border-radius: 6px;
+      opacity: 0.85;
+      box-shadow: 0 0 15px rgba(249, 215, 28, 0.8);
+      animation: flutuar 18s linear infinite;
+      z-index: 0;
+    }
+
+    @keyframes flutuar {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-120vh) scale(1); opacity: 0; }
+    }
+
+    .container {
+      background-color: rgba(108, 52, 131, 0.9);
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(247, 230, 167, 0.5);
+      max-width: 600px;
+      width: 90%;
+      margin: 80px auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #fce77d;
+      font-size: 2em;
+      border-bottom: 2px solid #fce77d;
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .message {
+      font-size: 1.2em;
+      line-height: 1.6;
+      margin: 15px 0;
+      min-height: 180px;
+    }
+
+    .line {
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      margin: 12px 0;
+    }
+
+    .line.visible {
+      opacity: 1;
+    }
+
+    .music-btn {
+      margin-top: 25px;
+      padding: 12px 20px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 8px;
+      background-color: #fce77d;
+      color: #4a235a;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .music-btn:hover {
+      background-color: #fff4b3;
+      transform: scale(1.05);
+    }
+
+    .signature {
+      margin-top: 30px;
+      font-style: italic;
+      font-size: 1.1em;
+      color: #e9c46a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lanternas -->
+  <div id="lanternas"></div>
+
+  <div class="container">
+    <h1>Para a minha Princesa ❤️</h1>
+
+    <div class="message" id="messageBox">
+      <!-- Texto sincronizado aparece aqui -->
+    </div>
+
+    <button class="music-btn" onclick="startExperience()">🎶 Tocar 'Vejo enfim a luz brilhar'</button>
+    <audio id="song" src="audio.mp3"></audio>
+  </div>
+
+  <script>
+    const lines = [
+      { text: "☀️ O seu amor é como a luz da flor solar", time: 0 },
+      { text: "Pura energia, brilhante e me cura da escuridão.", time: 9000 },
+      { text: "Com você, amor, é como viver um conto de fadas...", time: 18000 },
+      { text: "Eu posso dizer que quero ser Flynn Rider, mas ele só segura a mão da princesa quando as lanternas estão no céu...", time: 30000 },
+      { text: "mas eu vou segurar sua mão sempre, meu amor, até quando as lanternas estiverem fraquinhas. Amor, quero ser o sapo que vai acender elas de novo ❤️", time: 42000 },
+      { text: "Quando olho para você, vejo o futuro mais brilhante do que qualquer estrela.", time: 54000 },
+      { text: "Nosso amor é o castelo que estamos construindo, pedra por pedra, sonho por sonho 🏰", time: 66000 },
+      { text: "E que nosso brilho continue a flutuar, eternizando o nosso amor.", time: 78000 },
+      { text: "EU TE AMO MUITO MINHA PRINCESA ❤️", time: 90000 },
+      { text: "EU E VOCÊ PRA SEMPRE MEU AMOR ❤️", time: 102000 }
+    ];
+
+    function startExperience() {
+      const audio = document.getElementById("song");
+      const box = document.getElementById("messageBox");
+      const lanternasContainer = document.getElementById("lanternas");
+
+      // Reset
+      box.innerHTML = "";
+      lanternasContainer.innerHTML = "";
+      audio.currentTime = 0;
+      audio.play();
+
+      // Mostrar frases no tempo certo
+      lines.forEach(line => {
+        setTimeout(() => {
+          const p = document.createElement("p");
+          p.classList.add("line");
+          p.textContent = line.text;
+          box.appendChild(p);
+          setTimeout(() => p.classList.add("visible"), 50);
+        }, line.time);
+      });
+
+      // Mostrar assinatura ao final
+      setTimeout(() => {
+        const signature = document.createElement("div");
+        signature.classList.add("signature");
+        signature.innerHTML = "<p>Com todo o meu amor,</p>Seu Sapo encantado 🐸";
+        box.appendChild(signature);
+      }, 105000);
+
+      // Parar música após final
+      setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+      }, 108000);
+
+      // Criar lanternas flutuando no início da música
+      for (let i = 0; i < 20; i++) {
+        const lanterna = document.createElement("div");
+        lanterna.classList.add("lanterna");
+        lanterna.style.left = Math.random() * 100 + "vw";
+        lanterna.style.animationDuration = (12 + Math.random() * 10) + "s";
+        lanterna.style.width = (20 + Math.random() * 20) + "px";
+        lanterna.style.height = (35 + Math.random() * 25) + "px";
+        lanternasContainer.appendChild(lanterna);
+      }
+    }
+  </script>
+
+</body>
+</html>
